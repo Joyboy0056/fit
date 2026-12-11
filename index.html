@@ -87,7 +87,7 @@ footer a:hover{color:var(--text-strong)}
 .brandmark{display:flex;align-items:center;gap:9px;appearance:none;background:none;border:0;
   padding:8px 2px;cursor:pointer;color:var(--text-strong);
   font:500 13px/1 var(--mono);letter-spacing:.26em;transition:color .15s}
-.brandmark .logo{display:block;width:24px;height:auto;overflow:visible}
+.brandmark .logo{display:block;width:29px;height:auto;overflow:visible}
 .brandmark:hover{color:var(--blue)}
 .brandmark .logo{transition:transform .18s ease}
 .brandmark:hover .logo{transform:translateY(-1px) scale(1.06)}
@@ -277,7 +277,10 @@ p{margin:0 0 14px;max-width:var(--measure)}
 
 .sessiontools{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:14px 0 2px}
 .sessiontools .toolsnote{font-size:var(--fs-micro);color:var(--text-faint)}
-.ptable.short li.xtra{display:none}
+.sessiontools .lvseg{margin:0;max-width:380px;flex:1 1 260px;min-width:0}
+.sessiontools .lvseg button{padding:9px 0;font-size:var(--fs-micro);letter-spacing:.02em}
+.ptable.lv-min li.lite,.ptable.lv-min li.xtra,.ptable.lv-mid li.xtra{display:none}
+@media (max-width:420px){.sessiontools .lvseg{flex:1 1 100%}}
 .ptable{margin:0 0 24px}
 .phead,.move{
   display:grid;grid-template-columns:30px minmax(0,1fr) 104px 84px;column-gap:14px;align-items:baseline;
@@ -314,11 +317,12 @@ ol.moves>li{border-bottom:var(--hair)}
 .move .name:hover{color:var(--blue)}
 .move .name .arw{color:var(--text-faint);transition:transform .18s,color .15s;flex:none}
 .move .name[aria-expanded="true"] .arw{transform:rotate(90deg);color:var(--blue)}
-.min-flag,.opt-flag{
+.min-flag,.opt-flag,.half-flag{
   display:inline-block;margin-left:8px;padding:1px 5px;border:1px solid var(--yellow);
   font-size:10px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--yellow);
   vertical-align:1px;
 }
+.half-flag{border-color:var(--cyan);color:var(--cyan)}
 .opt-flag{border-color:var(--border-strong);color:var(--text-faint)}
 .move .presc{grid-area:presc;display:flex;flex-direction:column;align-items:flex-end;gap:2px;
   white-space:nowrap}
@@ -1125,8 +1129,8 @@ h2{color:var(--pal-orange)}
         </defs>
         <path class="lg-roof" d="M22 60 L84 20 L146 60" stroke-width="9"/>
         <path class="lg-frame" d="M40 66 V104 M128 66 V104 M30 104 H138" stroke-width="4"/>
-        <path class="lg-bar" d="M30 78 C34 78 36 70 40 70 C44 70 46 80 50 80 C59 80 62 68 72 68 H96 C106 68 109 80 118 80 C122 80 124 70 128 70 C132 70 134 78 138 78" stroke-width="6"/>
-        <path class="lg-strap" d="M66 68 V79 M102 68 V79" stroke-width="3"/>
+        <path class="lg-bar" d="M30 80 C34 80 36 72 40 72 C44 72 46 82 50 82 C59 82 62 60 72 60 H96 C106 60 109 82 118 82 C122 82 124 72 128 72 C132 72 134 80 138 80" stroke-width="8"/>
+        <path class="lg-strap" d="M66 60 V79 M102 60 V79" stroke-width="3.5"/>
         <circle class="lg-ring" cx="66" cy="87.5" r="8.5" stroke-width="5"/>
         <circle class="lg-ring" cx="102" cy="87.5" r="8.5" stroke-width="5"/>
       </svg>
@@ -1150,8 +1154,8 @@ h2{color:var(--pal-orange)}
         <title id="coverTitle">Una casa con la sbarra e gli anelli</title>
         <path class="lg-roof" d="M22 60 L84 20 L146 60" stroke-width="9"/>
         <path class="lg-frame" d="M40 66 V104 M128 66 V104 M30 104 H138" stroke-width="4"/>
-        <path class="lg-bar" d="M30 78 C34 78 36 70 40 70 C44 70 46 80 50 80 C59 80 62 68 72 68 H96 C106 68 109 80 118 80 C122 80 124 70 128 70 C132 70 134 78 138 78" stroke-width="6"/>
-        <path class="lg-strap" d="M66 68 V79 M102 68 V79" stroke-width="3"/>
+        <path class="lg-bar" d="M30 80 C34 80 36 72 40 72 C44 72 46 82 50 82 C59 82 62 60 72 60 H96 C106 60 109 82 118 82 C122 82 124 72 128 72 C132 72 134 80 138 80" stroke-width="8"/>
+        <path class="lg-strap" d="M66 60 V79 M102 60 V79" stroke-width="3.5"/>
         <circle class="lg-ring" cx="66" cy="87.5" r="8.5" stroke-width="5"/>
         <circle class="lg-ring" cx="102" cy="87.5" r="8.5" stroke-width="5"/>
       </svg>
@@ -1205,7 +1209,7 @@ h2{color:var(--pal-orange)}
 
   <section id="p-all" role="tabpanel" aria-labelledby="tab-all">
     <h2>3-in-door sessions & 1-out-door sync</h2>
-    <p class="sub">Full body, 2-3 volte a settimana, mai due giorni di fila.
+    <p class="sub">Quattro sedute divise per movimento, 2-3 volte a settimana, mai due giorni di fila.
     <em>4×8-10</em> sono quattro serie da 8-10 ripetizioni; <strong>10+10 kg</strong> è un manubrio per mano.
     La <strong>D</strong> è solo corpo libero.</p>
     <div class="seg" id="segDays" role="group" aria-label="Scegli la seduta"></div>
@@ -1497,19 +1501,18 @@ const DATA = {
         </svg><span>2 · barra all'ombelico, gomiti indietro</span></div>
       </figure>`
     },
-    { id:"rematore", nome:"Rematore a 30° gomiti alti",
-      what:"Rematore agli anelli con il corpo inclinato: tiri il petto verso le mani tenendo i gomiti larghi. È il lavoro che dà spessore alla schiena alta.", m:"trapezio · romboidi · deltoide posteriore", grp:"trazione",
+    { id:"rematore", nome:"Rematore gomiti alti",
+      what:"Rematore piegato: ez-bar verso l'ombelico, busto inclinato, gomiti larghi. È il lavoro che dà spessore alla schiena alta. Agli anelli è lo stesso movimento, con il corpo inclinato.", m:"trapezio · romboidi · deltoide posteriore", grp:"trazione",
       steps:[
-        "Aggancia gli anelli a circa 105 cm da terra, tra i fianchi e il petto. Afferra le estremità e mettiti con i piedi avanti, talloni a terra, corpo inclinato all'indietro.",
-        "Presa prona (palmi in fuori) con il pollice chiuso sull'anello: la presa supina fa tirare i bicipiti invece dei dorsali.",
-        "Talloni a terra, corpo dritto come una tavola dalla testa ai talloni: il bacino non scende e la pancia non si appoggia.",
+        "Ez-bar con 22,5 kg, busto inclinato a circa 45°, schiena piatta, ginocchia morbide, piedi alla larghezza delle anche.",
+        "Presa prona poco più larga delle spalle, pollice chiuso attorno alla barra: la presa supina fa tirare i bicipiti invece dei dorsali.",
         "Parti dalle scapole: prima le avvicini tra loro, poi pieghi i gomiti. Se tiri solo con le braccia, la schiena alta resta fuori.",
-        "Porta il petto verso gli anelli tenendo i gomiti larghi e alti, verso l'esterno. Ti fermi quando le mani arrivano ai lati del petto.",
-        "1 secondo in cima stringendo, poi scendi in 3 secondi lasciando che le scapole si aprano. Gli occhi restano sugli anelli, non sul pavimento.",
+        "Porta la barra verso l'ombelico tenendo i gomiti larghi e alti, verso l'esterno. Ti fermi quando la barra sfiora la pancia.",
+        "1 secondo in cima stringendo, poi scendi in 3 secondi lasciando che le scapole si aprano.",
         "Espira mentre tiri, inspira mentre scendi. Se i gomiti si incollano al busto diventa un rematore per i dorsali bassi: qui servono larghi.",
-        "Con l'ez-bar: busto a 45°, schiena piatta, ginocchia morbide, barra verso l'ombelico e gomiti larghi. Stesso principio."
+        "Alternativa agli anelli: agganciali tra i fianchi e il petto, piedi avanti, talloni a terra, corpo inclinato come una tavola. Tira il petto verso le mani, gomiti larghi, occhi sugli anelli. Più il corpo è orizzontale, più è duro."
       ],
-      err:["Gomiti incollati al busto: diventa un rematore per i dorsali bassi, non per la schiena alta.", "Busto che si inarca o si piega all'anca: il sedere scende e il petto non arriva mai.", "Guardare il pavimento: il collo si piega e il petto resta indietro. Gli occhi stanno sugli anelli.", "Tirare con le braccia senza chiudere le scapole: prima le scapole, poi i gomiti.", "Slancio col bacino per superare il punto duro.", "Scendere di colpo: metà del lavoro è nella discesa lenta."],
+      err:["Gomiti incollati al busto: diventa un rematore per i dorsali bassi, non per la schiena alta.", "Busto che si inarca o si piega all'anca: il sedere scende e il petto non arriva mai.", "Guardare il pavimento: il collo si piega, il petto resta indietro e la barra non arriva all'ombelico.", "Tirare con le braccia senza chiudere le scapole: prima le scapole, poi i gomiti.", "Slancio col bacino per superare il punto duro.", "Scendere di colpo: metà del lavoro è nella discesa lenta."],
       prog:"Piedi più avanti e corpo più orizzontale: meno gradi, più duro. Oppure anelli più bassi; con l'ez-bar +2,5 kg.",
       regr:"Anelli più alti, con il busto quasi verticale, oppure australiane sotto un tavolo a gomiti stretti.",
       extra:"Gomiti larghi: trapezio, romboidi e deltoide posteriore. Le australian pull sono a gomiti stretti e prendono i dorsali."
@@ -1542,6 +1545,38 @@ const DATA = {
           <path d="M66 46 L64 58 L64 70"/>
           <line x1="52" y1="70" x2="84" y2="70"/>
         </svg><span>2 · sedere indietro, schiena piatta</span></div>
+      </figure>`
+    },
+    { id:"wallsit", nome:"Sedia a muro, braccia in avanti",
+      what:"Schiena al muro, cosce parallele al pavimento, braccia tese davanti. Gambe senza caricare la schiena, e non serve niente.", m:"quadricipiti · addome", grp:"gambe",
+      steps:[
+        "Schiena appoggiata al muro, piedi avanti di un passo abbondante, alla larghezza delle anche.",
+        "Scendi finché le cosce sono parallele al pavimento: ginocchia a 90 gradi, sopra le caviglie, non oltre le punte.",
+        "Stacca le braccia dal muro e tienile tese in avanti all'altezza delle spalle. Togliere l'appoggio delle mani carica l'addome.",
+        "Tieni 30-45 secondi senza scendere più in basso e senza appoggiare le mani sulle cosce. Quando le cosce salgono, la serie è finita."
+      ],
+      err:["Ginocchia oltre le punte dei piedi.","Scendere sotto i 90 gradi per sembrare più forte.","Mani sulle cosce: annullano metà del lavoro.","Trattenere il respiro."],
+      prog:"45 secondi a 90 gradi con le braccia avanti, poi 60 secondi.",
+      regr:"Cosce a 45 gradi invece che parallele, 20 secondi, con le braccia al muro.",
+      extra:"Non muove la schiena e non serve attrezzo: è il modo di fare gambe quando sei stanco o in viaggio.",
+      fig:`<figure class="fig">
+        <div class="frame"><svg viewBox="0 0 110 110" aria-hidden="true">
+          <line x1="32" y1="12" x2="32" y2="92" opacity=".4"/>
+          <line x1="8" y1="92" x2="104" y2="92" opacity=".4"/>
+          <circle cx="38" cy="30" r="6"/>
+          <path d="M36 37 L36 62"/>
+          <path d="M36 62 L74 62"/>
+          <path d="M74 62 L78 90"/>
+        </svg><span>1 · schiena al muro, cosce parallele</span></div>
+        <div class="frame"><svg viewBox="0 0 110 110" aria-hidden="true">
+          <line x1="32" y1="12" x2="32" y2="92" opacity=".4"/>
+          <line x1="8" y1="92" x2="104" y2="92" opacity=".4"/>
+          <circle cx="38" cy="30" r="6"/>
+          <path d="M36 37 L36 62"/>
+          <path d="M36 62 L74 62"/>
+          <path d="M74 62 L78 90"/>
+          <path d="M38 44 L64 44"/>
+        </svg><span>2 · braccia tese in avanti</span></div>
       </figure>`
     },
     { id:"bulgaro", nome:"Affondo bulgaro",
@@ -1584,6 +1619,41 @@ const DATA = {
       err:["Talloni che si staccano.","Ginocchia che collassano verso l'interno.","Schiena che si arrotonda in basso.","Fare 20 ripetizioni di fretta."],
       prog:"Manubri più pesanti, oppure pistols assistiti (una gamba, appoggiato a una porta).",
       regr:"Squat a corpo libero con pausa in basso, o seduto e alzati da una sedia."
+    },
+    { id:"piegamentihold", nome:"Piegamenti con tenuta in basso",
+      what:"Il piegamento normale, con 3 secondi di fermo a un pugno dal pavimento. Poche ripetizioni, tutto controllo.", m:"petto · tricipite · spalla · addome", grp:"spinta",
+      steps:[
+        "Mani sui manici o a terra, poco più larghe delle spalle. Corpo in linea dalla testa ai talloni, glutei stretti.",
+        "Scendi in 2 secondi e fermati quando il petto è a un pugno dal pavimento. I gomiti restano a circa 45 gradi dal busto, non aperti a 90.",
+        "Tieni 3 secondi. In quei 3 secondi non si muove niente: né il bacino che sale, né la testa che scende.",
+        "Spingi su in 1 secondo senza perdere la linea. 3-5 ripetizioni per serie: se ne fai 8, il fermo era corto."
+      ],
+      err:["Bacino che sale durante il fermo: la serie è finita lì.","Gomiti aperti a 90 gradi: la spalla si chiude.","Tagliare il fermo a 1 secondo.","Testa che scende prima del petto."],
+      prog:"5 ripetizioni con 3 secondi, poi fermo da 4 secondi o piedi su una sedia.",
+      regr:"Fermo da 1 secondo, oppure mani su un tavolo per togliere carico.",
+      extra:"Conta la tenuta, non il numero. Se il fermo si accorcia, hai già finito la serie.",
+      fig:`<figure class="fig">
+        <div class="frame"><svg viewBox="0 0 110 110" aria-hidden="true">
+          <line x1="44" y1="6" x2="44" y2="52"/><line x1="72" y1="6" x2="72" y2="52"/>
+          <circle cx="44" cy="58" r="6"/><circle cx="72" cy="58" r="6"/>
+          <circle cx="58" cy="24" r="6"/>
+          <path d="M58 30 L58 62"/>
+          <path d="M58 36 L45 55"/><path d="M58 36 L71 55"/>
+          <path d="M58 62 L42 76 L24 90"/>
+          <path d="M58 62 L46 78 L28 93"/>
+          <line x1="14" y1="100" x2="100" y2="100" opacity=".4"/>
+        </svg><span>1 · in alto, corpo in linea</span></div>
+        <div class="frame"><svg viewBox="0 0 110 110" aria-hidden="true">
+          <line x1="44" y1="6" x2="44" y2="52"/><line x1="72" y1="6" x2="72" y2="52"/>
+          <circle cx="44" cy="58" r="6"/><circle cx="72" cy="58" r="6"/>
+          <circle cx="58" cy="52" r="6"/>
+          <path d="M58 58 L58 88"/>
+          <path d="M58 62 L48 64 L45 58"/><path d="M58 62 L68 64 L71 58"/>
+          <path d="M58 88 L48 92 L30 97"/>
+          <path d="M58 88 L52 94 L34 99"/>
+          <line x1="14" y1="100" x2="100" y2="100" opacity=".4"/>
+        </svg><span>2 · fermo a un pugno dal pavimento</span></div>
+      </figure>`
     },
     { id:"piegamenti", nome:"Piegamenti sui manici", what:"Il classico piegamento a terra, ma con le mani sui manici e i piedi su una sedia: il petto scende più in basso del pavimento e il carico si sposta in alto.", m:"pettorali · deltoide anteriore · tricipiti", grp:"spinta",
       steps:[
@@ -1815,6 +1885,43 @@ const DATA = {
       err:["Inarcare la schiena per alzare di più: il movimento parte dalle braccia, non dalla colonna.","Sollevare testa e collo.","Gomiti piegati.","Andare veloce: è un esercizio di controllo, non di forza."],
       prog:"2 kg per mano, oppure 3 secondi di pausa in cima.",
       regr:"Solo le braccia, senza peso, 8 ripetizioni."},
+    { id:"ymuro", nome:"Y al muro",
+      what:"Schiena e nuca al muro, braccia che salgono in Y tenendo polsi e gomiti a contatto. Mobilità delle spalle a corpo libero, zero carico.", m:"mobilità spalle · trapezio inferiore", grp:"mobilita",
+      steps:[
+        "Schiena, glutei, spalle e nuca al muro. Piedi a un palmo dal muro, ginocchia morbide.",
+        "Braccia lungo i fianchi, dorso delle mani verso il muro, gomiti che lo sfiorano.",
+        "Sali con le braccia distese fino a formare una Y, tenendo polsi, gomiti e nuca a contatto col muro. Se un gomito si stacca, sali meno: il contatto è l'esercizio.",
+        "2 secondi in alto, poi scendi in 3-4 secondi. 10-12 ripetizioni lente.",
+        "Non è forza: è la spalla che ritrova la strada. Va bene a fine seduta o nei giorni di riposo."
+      ],
+      err:["Lombari che si inarcano per portare le braccia più su: sali meno e resta al muro.","Gomiti che si staccano dal muro a metà salita.","Spalle che salgono verso le orecchie.","Andare veloce: qui la lentezza è il punto."],
+      prog:"Polsi e gomiti a contatto per tutto l'arco, poi 2 secondi di fermo in alto.",
+      regr:"Mezzo arco, oppure braccia più larghe con le mani che scorrono sul muro senza staccarsi.",
+      fig:`<figure class="fig">
+        <div class="frame"><svg viewBox="0 0 110 110" aria-hidden="true">
+          <line x1="14" y1="8" x2="14" y2="102" opacity=".28"/>
+          <line x1="96" y1="8" x2="96" y2="102" opacity=".28"/>
+          <line x1="8" y1="102" x2="104" y2="102" opacity=".4"/>
+          <circle cx="55" cy="26" r="6"/>
+          <path d="M55 32 L55 66"/>
+          <path d="M55 40 L38 62"/>
+          <path d="M55 40 L72 62"/>
+          <path d="M55 66 L46 84 L44 102"/>
+          <path d="M55 66 L64 84 L66 102"/>
+        </svg><span>1 · schiena al muro, braccia giù</span></div>
+        <div class="frame"><svg viewBox="0 0 110 110" aria-hidden="true">
+          <line x1="14" y1="8" x2="14" y2="102" opacity=".28"/>
+          <line x1="96" y1="8" x2="96" y2="102" opacity=".28"/>
+          <line x1="8" y1="102" x2="104" y2="102" opacity=".4"/>
+          <circle cx="55" cy="26" r="6"/>
+          <path d="M55 32 L55 66"/>
+          <path d="M55 40 L34 16"/>
+          <path d="M55 40 L76 16"/>
+          <path d="M55 66 L46 84 L44 102"/>
+          <path d="M55 66 L64 84 L66 102"/>
+        </svg><span>2 · Y: gomiti e polsi al muro</span></div>
+      </figure>`
+    },
     { id:"rotesterne", nome:"Rotazione esterna con elastico",
       what:"Gomito piegato e fermo al fianco, ruoti l'avambraccio verso l'esterno contro l'elastico: rinforza il muscolo che tiene la spalla al suo posto.", m:"cuffia dei rotatori · infraspinato", grp:"spalle",
       steps:[
@@ -2009,6 +2116,36 @@ const DATA = {
           <path d="M60 80 L64 58 L78 56"/>
           <path d="M34 86 L56 88"/>
         </svg><span>2 · il bacino si stacca, ginocchia al petto</span></div>
+      </figure>`
+    },
+    { id:"sideplank", nome:"Plank laterale con gamba alzata",
+      what:"Sul fianco, appoggiato su un gomito, bacino alzato e gamba libera che si stacca. Allena il fianco, quello che il plank normale non tocca.", m:"obliqui · gluteo medio · spalla", grp:"addome",
+      steps:[
+        "Sdraiato su un fianco, gomito sotto la spalla, avambraccio perpendicolare al corpo. Gambe distese, una sopra l'altra.",
+        "Alza il bacino finché il corpo è una linea retta dalla testa ai piedi. Il fianco non cade.",
+        "Solleva la gamba libera, quella sopra, di 20-30 centimetri. Il bacino resta perpendicolare: non ruota per aiutarti.",
+        "Scendi e risali per 10-12 ripetizioni, oppure tieni la posizione 20-30 secondi. Un lato per volta."
+      ],
+      err:["Bacino che scende verso il pavimento.","Spalla che collassa: il gomito deve stare sotto la spalla.","Ruotare il bacino per alzare la gamba più in alto.","Gamba che sale di slancio."],
+      prog:"Da 10 a 15 ripetizioni per lato con la gamba alzata, oppure 40 secondi di tenuta.",
+      regr:"Senza sollevare la gamba, oppure con il ginocchio a terra e solo il bacino alzato.",
+      extra:"Se brucia la spalla, l'appoggio è troppo avanti: gomito sotto la spalla, avambraccio perpendicolare.",
+      fig:`<figure class="fig">
+        <div class="frame"><svg viewBox="0 0 110 110" aria-hidden="true">
+          <line x1="8" y1="90" x2="104" y2="90" opacity=".4"/>
+          <circle cx="28" cy="56" r="6"/>
+          <path d="M34 58 L62 70"/>
+          <path d="M62 70 L96 88"/>
+          <path d="M38 62 L42 90"/>
+        </svg><span>1 · fianco in linea, gomito sotto la spalla</span></div>
+        <div class="frame"><svg viewBox="0 0 110 110" aria-hidden="true">
+          <line x1="8" y1="90" x2="104" y2="90" opacity=".4"/>
+          <circle cx="28" cy="56" r="6"/>
+          <path d="M34 58 L62 70"/>
+          <path d="M62 70 L96 88"/>
+          <path d="M38 62 L42 90"/>
+          <path d="M62 70 L94 56"/>
+        </svg><span>2 · gamba libera sollevata, bacino fermo</span></div>
       </figure>`
     },
     { id:"hollow", nome:"Hollow hold (e tuck)",
@@ -2258,6 +2395,19 @@ const DATA = {
         </svg><span>2 · una gamba distesa, verso l'L-sit</span></div>
       </figure>`
     },
+    { id:"ringrow", nome:"Rematore inverso agli anelli",
+      what:"Sospeso agli anelli bassi, tiri il petto verso le mani. È il rematore a corpo libero: più il corpo è orizzontale, più è duro.", m:"dorsali · romboidi · bicipiti · addome", grp:"trazione",
+      steps:[
+        "Anelli all'altezza dei fianchi. Impugnali, mettiti sotto, talloni a terra, corpo dritto come un plank.",
+        "Parti a braccia distese: le scapole si aprono e le spalle salgono verso le orecchie. Da lì comincia il tiro.",
+        "Tira il petto verso le mani: prima avvicini le scapole, poi pieghi i gomiti. Il corpo resta una linea, il bacino non sale.",
+        "Fermati con il petto a un pugno dagli anelli, poi scendi in 2-3 secondi. 8-12 ripetizioni."
+      ],
+      err:["Bacino che sale per arrivare prima.","Tirare solo con le braccia senza avvicinare le scapole.","Spalle alle orecchie in partenza e mai riportate giù.","Corpo che si piega a metà."],
+      prog:"Piedi più avanti e corpo più orizzontale, poi un braccio per volta.",
+      regr:"Piedi sotto gli anelli e corpo più verticale, oppure le trazioni australiane al tavolo.",
+      extra:"Si regola in un secondo: basta spostare i piedi. Per questo è meglio dei manubri quando vuoi misurare la schiena."
+    },
     { id:"australiane", nome:"Trazioni australiane al tavolo",
       what:"Sdraiati sotto un tavolo robusto, afferri il bordo e tiri il petto verso l'alto.", m:"dorsali · bicipiti · schiena alta", grp:"trazione",
       steps:[
@@ -2274,57 +2424,62 @@ const DATA = {
   ],
 
   sessions: [
-    { key:"A", nome:"Trazione e gambe", focus:"dorsali · schiena alta · quadricipiti",
-      dur:"50 min", min:"33 min",
+    { key:"A", nome:"Trazione e quadricipite", focus:"dorsali · schiena alta · quadricipite",
+      tmin:"20 min", tmid:"40 min", dur:"45 min",
       moves:[
+        { id:"deadhang", s:"2", r:"20-40 s", kg:"corpo", rec:"60 s", minVer:true },
         { id:"trazioni", s:"4", r:"5-8", kg:"elastico", rec:"2-3 min", minVer:true },
-        { id:"rematoreb", s:"4", r:"8-10", kg:"22,5 kg", rec:"2 min", minVer:true },
-        { id:"bulgaro", s:"3", r:"8-10", kg:"10+10 kg", rec:"2 min", minVer:true },
+        { id:"wallsit", s:"3", r:"30-45 s", kg:"corpo", rec:"45 s", minVer:true },
         { id:"hollow", s:"2", r:"20-30 s", kg:"corpo", rec:"45 s", minVer:true },
-        { id:"laterali", s:"4", r:"15-20", kg:"4+4 kg", rec:"60 s", minVer:true },
-        { id:"curlhammer", s:"2", r:"12-15", kg:"5+5 kg", rec:"45 s" },
-        { id:"yraise", s:"2", r:"12-15", kg:"2+2 kg", rec:"45 s" },
-        { id:"curlpolsi", s:"2", r:"15", kg:"10 kg", rec:"45 s" },
-        { id:"revpolsi", s:"2", r:"20", kg:"5 kg", rec:"45 s" },
-        { id:"deadhang", s:"2", r:"20-40 s", kg:"corpo", rec:"60 s" }
+        { id:"rematoreb", s:"4", r:"8-10", kg:"22,5 kg", rec:"2 min", semi:true },
+        { id:"bulgaro", s:"3", r:"8-10", kg:"10+10 kg", rec:"2 min", semi:true },
+        { id:"curlpolsi", s:"2", r:"15", kg:"10 kg", rec:"45 s", semi:true },
+        { id:"revpolsi", s:"2", r:"20", kg:"5 kg", rec:"45 s", semi:true },
+        { id:"curlhammer", s:"2", r:"12-15", kg:"5+5 kg", rec:"45 s", opt:true }
       ]},
     { key:"B", nome:"Spinta e femorali", focus:"petto · spalle · femorali · braccia",
-      dur:"48 min", min:"32 min",
+      tmin:"24 min", tmid:"34 min", dur:"50 min",
       moves:[
-        { id:"rdl", s:"4", r:"10-12", kg:"30 kg", rec:"2 min", minVer:true },
-        { id:"piegamenti", s:"4", r:"8-12", kg:"manici", rec:"2 min", minVer:true },
+        { id:"piegamentihold", s:"3", r:"3-5", kg:"corpo · 3 s", rec:"2 min", minVer:true },
         { id:"pike", s:"3", r:"6-10", kg:"elastico", rec:"2 min", minVer:true },
-        { id:"reversecrunch", s:"3", r:"12-15", kg:"corpo", rec:"45 s", minVer:true },
-        { id:"ringdip", s:"3", r:"6-10", kg:"corpo", rec:"2 min" },
-        { id:"curl", s:"3", r:"8-12", kg:"15 kg", rec:"90 s" },
-        { id:"revcurl", s:"3", r:"12-15", kg:"10 kg", rec:"90 s" },
-        { id:"curlpolsi", s:"2", r:"15", kg:"10 kg", rec:"45 s" },
-        { id:"revpolsi", s:"2", r:"20", kg:"5 kg", rec:"45 s" }
+        { id:"sideplank", s:"3", r:"10-12", kg:"corpo", rec:"45 s", minVer:true },
+        { id:"rdl", s:"4", r:"10-12", kg:"30 kg", rec:"2 min", minVer:true },
+        { id:"rematoreb", s:"3", r:"8-10", kg:"22,5 kg", rec:"90 s", semi:true },
+        { id:"piegamenti", s:"3", r:"8-12", kg:"manici", rec:"2 min", semi:true },
+        { id:"ringdip", s:"3", r:"6-10", kg:"corpo", rec:"2 min", opt:true },
+        { id:"curl", s:"2", r:"8-12", kg:"15 kg", rec:"90 s", opt:true },
+        { id:"revcurl", s:"2", r:"12-15", kg:"10 kg", rec:"90 s", opt:true },
+        { id:"reversecrunch", s:"2", r:"12-15", kg:"corpo", rec:"45 s", opt:true }
       ]},
-    { key:"C", nome:"Tutto il corpo", focus:"gambe · trazione · spalle · addome",
-      dur:"45 min", min:"35 min",
+    { key:"C", nome:"Spalle e schiena", focus:"deltoidi · trapezio · schiena alta · presa",
+      tmin:"20 min", tmid:"36 min", dur:"47 min",
       moves:[
-        { id:"sprint", s:"4-6", r:"40-50 m", kg:"", rec:"completo", opt:true },
-        { id:"squat", s:"3", r:"20", kg:"10+10 kg", rec:"90 s", minVer:true },
-        { id:"trazioni", s:"3", r:"max-1", kg:"elastico", rec:"2 min", minVer:true },
-        { id:"rematore", s:"3", r:"10-12", kg:"anelli", rec:"90 s", minVer:true },
-        { id:"laterali", s:"3", r:"15-20", kg:"4+4 kg", rec:"in superserie" },
-        { id:"alzatepost", s:"3", r:"15", kg:"4+4 kg", rec:"60 s" },
         { id:"facepull", s:"3", r:"15", kg:"elastico corto", rec:"45 s", minVer:true },
         { id:"kbpress", s:"3", r:"10-12", kg:"8 kg", rec:"60 s", minVer:true, perBraccio:true },
-        { id:"hollow", s:"2", r:"20-30 s", kg:"corpo", rec:"45 s", minVer:true }
+        { id:"rematore", s:"3", r:"10-12", kg:"ez-bar 22,5 kg · o anelli", rec:"90 s", minVer:true },
+        { id:"trazioni", s:"3", r:"max-1", kg:"elastico", rec:"2 min", semi:true },
+        { id:"hollow", s:"2", r:"20-30 s", kg:"corpo", rec:"45 s", minVer:true },
+        { id:"laterali", s:"3", r:"15-20", kg:"4+4 kg", rec:"in superserie", semi:true },
+        { id:"alzatepost", s:"3", r:"15", kg:"4+4 kg", rec:"in superserie", semi:true },
+        { id:"farmer", s:"2", r:"30-40 s", kg:"10+10 kg", rec:"60 s", opt:true },
+        { id:"yraise", s:"2", r:"12-15", kg:"2+2 kg", rec:"45 s", opt:true },
+        { id:"ymuro", s:"2", r:"10-12", kg:"corpo", rec:"30 s", opt:true }
       ]},
-    { key:"D", nome:"Solo corpo, in giro", focus:"petto · gambe · addome · solo corpo, niente attrezzi",
-      dur:"32 min", min:"21 min",
+    { key:"D", nome:"Solo corpo, in giro", focus:"tutto, senza attrezzi",
+      tmin:"16 min", tmid:"34 min", dur:"45 min",
       moves:[
-        { id:"piegamentiterra", s:"4", r:"8-15", kg:"piedi sul letto", rec:"2 min", minVer:true },
-        { id:"pike", s:"3", r:"6-10", kg:"piedi sul letto", rec:"90 s", minVer:true },
-        { id:"dipsedie", s:"3", r:"8-12", kg:"corpo", rec:"90 s", opt:true },
-        { id:"bulgaro", s:"3", r:"10-15", kg:"corpo", rec:"90 s", minVer:true },
-        { id:"affondisalto", s:"3", r:"8+8", kg:"corpo", rec:"75 s", minVer:true },
-        { id:"australiane", s:"3", r:"8-12", kg:"tavolo", rec:"90 s", opt:true },
+        { id:"piegamentihold", s:"3", r:"3-5", kg:"corpo · 3 s", rec:"90 s", minVer:true },
+        { id:"wallsit", s:"3", r:"30-45 s", kg:"corpo", rec:"45 s", minVer:true },
         { id:"hollow", s:"3", r:"20-30 s", kg:"corpo", rec:"45 s", minVer:true },
-        { id:"tucksit", s:"3", r:"15-20 s", kg:"corpo", rec:"45 s" }
+        { id:"sideplank", s:"3", r:"10-12", kg:"corpo", rec:"45 s", minVer:true },
+        { id:"pike", s:"3", r:"6-10", kg:"piedi sul letto", rec:"90 s", semi:true },
+        { id:"bulgaro", s:"3", r:"10-15", kg:"corpo", rec:"90 s", semi:true },
+        { id:"tucksit", s:"3", r:"15-20 s", kg:"corpo", rec:"45 s", semi:true },
+        { id:"australiane", s:"3", r:"8-12", kg:"tavolo", rec:"90 s", semi:true },
+        { id:"piegamentiterra", s:"3", r:"8-15", kg:"piedi sul letto", rec:"90 s", opt:true },
+        { id:"dipsedie", s:"3", r:"8-12", kg:"corpo", rec:"90 s", opt:true },
+        { id:"trazioni", s:"3", r:"max-1", kg:"sbarra", rec:"2 min", opt:true },
+        { id:"deadhang", s:"2", r:"20-40 s", kg:"sbarra", rec:"60 s", semi:true }
       ]}
   ],
 
@@ -2398,6 +2553,8 @@ const DATA = {
     ["Sottiletta", 13, 260, "1 sottiletta ≈ 20 g", "Uova e latticini"],
     ["Besciamella", 3.5, 130, "2 cucchiai ≈ 30 g", "Uova e latticini"],
     ["Scamorza", 25, 300, "1 fetta ≈ 40 g", "Uova e latticini"],
+    ["Gorgonzola", 19, 310, "1 fetta 2 dita ≈ 30 g", "Uova e latticini"],
+    ["Gorgonzola e mascarpone", 11, 380, "2 cucchiai grandi ≈ 50 g · 1 confezione ≈ 150 g", "Uova e latticini"],
 
     ["Lenticchie in scatola", 9, 116, "2 mestoli ≈ 150 g · 1 scatola sgocciolata ≈ 240 g", "Legumi e soia"],
     ["Ceci in scatola", 7, 120, "2 mestoli ≈ 150 g · 1 scatola sgocciolata ≈ 240 g", "Legumi e soia"],
@@ -2405,10 +2562,11 @@ const DATA = {
     ["Tofu", 12, 140, "mezzo panetto ≈ 125 g", "Legumi e soia"],
     ["Seitan", 22, 120, "1 fetta ≈ 100 g", "Legumi e soia"],
     ["Hummus", 7, 170, "2 cucchiai ≈ 50 g", "Legumi e soia"],
-    ["Piselli in scatola", 5, 80, "2 mestoli ≈ 150 g · 1 scatola sgocciolata ≈ 160 g", "Legumi e soia"],
+    ["Piselli surgelati", 5.5, 81, "2 mestoli ≈ 150 g", "Legumi e soia"],
     ["Edamame", 11, 120, "1 ciotola ≈ 100 g", "Legumi e soia"],
 
     ["Pasta cruda", 11, 350, "1 piatto fondo ≈ 100 g", "Carboidrati"],
+    ["Pasta integrale cruda", 13, 340, "1 piatto fondo ≈ 100 g", "Carboidrati"],
     ["Riso crudo", 7, 350, "1 piatto fondo ≈ 100 g", "Carboidrati"],
     ["Riso venere", 8, 340, "un piatto ≈ 90 g", "Carboidrati"],
     ["Riso da sushi", 2.5, 170, "una pallina ≈ 50 g", "Carboidrati"],
@@ -2464,7 +2622,7 @@ const DATA = {
     ["Broccoli", 3, 35, "1 porzione ≈ 200 g", "Verdura e frutta"],
     ["Spinaci", 3, 25, "1 porzione ≈ 200 g", "Verdura e frutta"],
     ["Zucchine", 1, 16, "1 porzione ≈ 200 g", "Verdura e frutta"],
-    ["Fagiolini", 2, 30, "un piatto di contorno ≈ 200 g", "Verdura e frutta"],
+    ["Fagiolini surgelati", 1.8, 30, "un piatto di contorno ≈ 200 g", "Verdura e frutta"],
     ["Pomodori", 1, 18, "1 pomodoro ≈ 150 g", "Verdura e frutta"],
     ["Pomodorini aglio, olio e peperoncino", 2, 80, "un piatto ≈ 200 g", "Verdura e frutta"],
     ["Puntarelle romane", 1.5, 25, "un piatto ≈ 200 g", "Verdura e frutta"],
@@ -2547,11 +2705,14 @@ const DATA = {
 
 /* ---------- state ---------- */
 const KEY = "piano.v1";
-let state = { day:"A", checks:{}, log:[], short:false, diary:{}, diaryDay:"A", fview:"traccia",
+let state = { day:"A", checks:{}, log:[], level:"all", diary:{}, diaryDay:"A", fview:"traccia",
               diet:{ pick:{}, extras:[], target:2200 } };
-try { state = Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch(e){}
+try { var savedState = JSON.parse(localStorage.getItem(KEY) || "{}"); state = Object.assign(state, savedState); } catch(e){ var savedState = {}; }
 if(!state.diary || typeof state.diary !== "object" || Array.isArray(state.diary)) state.diary = {};
 if(!state.diaryDay) state.diaryDay = "A";
+/* la vecchia versione breve a due stati diventa il livello "solo minimi" */
+if(!("level" in savedState)) state.level = savedState.short === true ? "min" : "all";
+if(["min","mid","all"].indexOf(state.level) < 0) state.level = "all";
 /* una volta sola: i nomi vecchi delle schede (oggi/piatto) diventano traccia/oggi */
 if(state.fvmap !== 2){
   state.fview = state.fview === "alimenti" ? "oggi" : "traccia";
@@ -2659,30 +2820,47 @@ function detailHTML(ex, withVoice){
   </dl>`;
 }
 
+/* ordine fisso: minimo, consigliato, facoltativo */
+const tierOf = m => m.minVer ? 0 : m.semi ? 1 : 2;
+const LNOTE = {
+  min:"solo i minimi: la seduta più corta che regge",
+  mid:"minimi più consigliati",
+  all:"tutto, facoltativi compresi"
+};
+const movesOf = s => [...s.moves].sort((a, b) => tierOf(a) - tierOf(b));
+
 function renderSession(){
   [...seg.children].forEach(b => b.setAttribute('aria-current', b.dataset.day === state.day ? 'true' : 'false'));
   const s = DATA.sessions.find(x => x.key === state.day);
+  const lv = state.level;
+  const shows = m => lv === 'all' ? true : lv === 'mid' ? !!(m.minVer || m.semi) : !!m.minVer;
+  const vis = movesOf(s).filter(shows);
+  const serie = vis.reduce((a,m) => a + (+m.s || 0), 0);
   document.getElementById('sessionBody').innerHTML = `
     <div class="session-head">
       <h3>Seduta ${s.key} — ${s.nome}</h3>
-      <span class="dur">${s.dur} · breve ${s.min}</span>
+      <span class="dur">${vis.length} esercizi · ${serie} serie</span>
     </div>
     <p class="sub">${s.focus}</p>
     <div class="sessiontools">
-      <button class="ghost" id="shortToggle" aria-pressed="${state.short ? 'true' : 'false'}">${state.short ? 'mostra tutti gli esercizi' : 'solo versione breve · ' + s.min}</button>
-      <span class="toolsnote">${state.short ? 'stai vedendo solo gli esercizi marcati minimo' : 'togli gli esercizi non essenziali quando hai poco tempo'}</span>
+      <div class="seg lvseg" role="group" aria-label="Quanto della seduta">
+        <button type="button" data-lv="min" aria-current="${lv === 'min'}">breve · ${s.tmin}</button>
+        <button type="button" data-lv="mid" aria-current="${lv === 'mid'}">media · ${s.tmid}</button>
+        <button type="button" data-lv="all" aria-current="${lv === 'all'}">pieno · ${s.dur}</button>
+      </div>
+      <span class="toolsnote">${LNOTE[lv]}</span>
     </div>
-    <div class="ptable${state.short ? ' short' : ''}">
+    <div class="ptable lv-${lv}">
       <div class="phead" aria-hidden="true"><span>#</span><span>Module</span><span>Serie × rip</span><span>Rec</span></div>
       <ol class="moves">
-      ${s.moves.map((m,i) => {
+      ${movesOf(s).map((m,i) => {
         const ex = exById(m.id);
-        const n = state.short ? s.moves.slice(0, i + 1).filter(x => x.minVer).length : i + 1;
-        return `<li${m.minVer ? '' : ' class="xtra"'}>
+        const n = lv === 'all' ? i + 1 : movesOf(s).slice(0, i + 1).filter(shows).length;
+        return `<li${m.minVer ? '' : m.semi ? ' class="lite"' : ' class="xtra"'}>
           <div class="move" data-g="${ex.grp}">
             <span class="idx">${String(n).padStart(2,'0')}</span>
             <button class="name" aria-expanded="false" data-target="d-${s.key}-${m.id}">
-              <span class="txt">${ex.nome}${m.minVer ? '<span class="min-flag">minimo</span>' : ''}${m.opt ? '<span class="opt-flag">facoltativo</span>' : ''}</span><span class="arw" aria-hidden="true">›</span>
+              <span class="txt">${ex.nome}${m.minVer ? '<span class="min-flag">minimo</span>' : ''}${m.semi ? '<span class="half-flag">consigliato</span>' : ''}${m.opt ? '<span class="opt-flag">facoltativo</span>' : ''}</span><span class="arw" aria-hidden="true">›</span>
             </button>
             <span class="presc"><b>${m.s}×${m.r}</b><span class="load">${m.kg}${m.perBraccio ? " · 1 braccio" : ""}</span></span>
             <span class="rec">${m.rec}</span>
@@ -2724,8 +2902,7 @@ function wireSession(){
     });
   });
   wireSpeak(document.getElementById('sessionBody'));
-  const st = document.getElementById('shortToggle');
-  if(st) st.addEventListener('click', () => { state.short = !state.short; save(); renderSession(); });
+  document.querySelectorAll('#sessionBody [data-lv]').forEach(b => b.addEventListener('click', () => { state.level = b.dataset.lv; save(); renderSession(); }));
   document.querySelectorAll('[data-timer]').forEach(btn => {
     btn.addEventListener('click', () => startTimer(Number(btn.dataset.timer)));
   });
@@ -3130,7 +3307,7 @@ const DIET = [
     { letter:"B", name:"Merluzzo, ceci e fagiolini", items:[
       ["Merluzzo / platessa",250,"2 filetti di merluzzo"],
       ["Ceci in scatola",200,"due mestoli di ceci"],
-      ["Fagiolini",150,"un piatto di fagiolini"],
+      ["Fagiolini surgelati",150,"un piatto di fagiolini"],
       ["Olio d'oliva",10,"un cucchiaio d'olio"]
     ]},
     { letter:"C", name:"Polpette al sugo e patate", items:[
@@ -3983,13 +4160,13 @@ const GEN = {
   pool: {
     cereali: ["Avena", "Corn flakes", "Fette biscottate", "Gallette di riso", "Pancarré integrale"],
     frutta: ["Banana", "Pesca", "Fragole", "Kiwi", "Arancia", "Pera", "Melone", "Ananas", "Mandarini"],
-    primi: ["Pasta cruda", "Riso crudo", "Farro crudo", "Cous cous crudo", "Gnocchi", "Patate", "Riso venere", "Polenta (farina)"],
+    primi: ["Pasta cruda", "Pasta integrale cruda", "Riso crudo", "Farro crudo", "Cous cous crudo", "Gnocchi", "Patate", "Riso venere", "Polenta (farina)"],
     pane: ["Pane", "Pane integrale", "Piadina", "Focaccia"],
     carni: ["Petto di pollo", "Tacchino (fesa)", "Fettina di manzo", "Bistecca di manzo", "Macinato magro",
       "Lonza di maiale", "Filetto di maiale", "Bocconcini di manzo", "Spezzatino di manzo", "Salsiccia", "Hamburger di manzo"],
     pesci: ["Salmone", "Orata / branzino", "Merluzzo / platessa", "Tonno fresco", "Gamberi",
       "Polpo / moscardini", "Trota", "Pesce spada", "Calamari"],
-    verdure: ["Zucchine", "Broccoli", "Spinaci", "Fagiolini", "Melanzane", "Peperoni", "Pomodori", "Insalata",
+    verdure: ["Zucchine", "Broccoli", "Spinaci", "Fagiolini surgelati", "Melanzane", "Peperoni", "Pomodori", "Insalata",
       "Funghi", "Cavolfiore", "Verza", "Radicchio", "Friarielli", "Cicoria", "Zucca", "Finocchi", "Carote"],
     fruttasecca: ["Mandorle", "Noci", "Pistacchi"]
   }
@@ -4074,6 +4251,8 @@ const FOOD_W = {
   "Sottiletta":3,
   "Besciamella":2,
   "Scamorza":3,
+  "Gorgonzola":3,
+  "Gorgonzola e mascarpone":2,
 
   /* Legumi e soia */
   "Lenticchie in scatola":3,
@@ -4082,11 +4261,12 @@ const FOOD_W = {
   "Tofu":2,
   "Seitan":3,
   "Hummus":4,
-  "Piselli":4,
+  "Piselli surgelati":4,
   "Edamame":2,
 
   /* Carboidrati */
   "Pasta cruda":5,
+  "Pasta integrale cruda":4,
   "Riso crudo":5,
   "Riso venere":3,
   "Riso da sushi":2,
@@ -4145,7 +4325,7 @@ const FOOD_W = {
   "Broccoli":4,
   "Spinaci":4,
   "Zucchine":4,
-  "Fagiolini":4,
+  "Fagiolini surgelati":4,
   "Pomodori":4,
   "Pomodorini aglio, olio e peperoncino":4,
   "Puntarelle romane":2,
@@ -4294,7 +4474,7 @@ const gBase = n => {
 };
 /* tetti di grammatura: oltre non è più una porzione */
 const GMAX = {
-  "Pasta cruda":200, "Riso crudo":200, "Farro crudo":200, "Cous cous crudo":200, "Polenta (farina)":200,
+  "Pasta cruda":200, "Pasta integrale cruda":200, "Riso crudo":200, "Farro crudo":200, "Cous cous crudo":200, "Polenta (farina)":200,
   "Riso venere":200, "Patate":600, "Gnocchi":400, "Pane":150, "Pane integrale":150, "Piadina":150,
   "Focaccia":150, "Avena":110, "Corn flakes":100, "Fette biscottate":60, "Pancarré integrale":150,
   "Gallette di riso":80, "Riso da sushi":400
@@ -4924,7 +5104,7 @@ function renderDiary(){
   }));
   if(!DATA.sessions.some(s => s.key === state.diaryDay)) state.diaryDay = "A";
   const se = DATA.sessions.find(x => x.key === state.diaryDay);
-  const rows = se.moves.map((m, i) => {
+  const rows = movesOf(se).map((m, i) => {
     const ex = exById(m.id);
     const last = lastOf(m.id);
     const when = last ? (() => { const d = new Date(last.d); return String(d.getDate()).padStart(2,'0') + '/' + String(d.getMonth()+1).padStart(2,'0'); })() : '';
@@ -4934,7 +5114,7 @@ function renderDiary(){
     const hint = hintFor(m, last);
     return `<div class="drow" data-ex="${m.id}">
       <span class="idx">${String(i+1).padStart(2,'0')}</span>
-      <span class="dn">${ex.nome}${m.opt ? ' · facoltativo' : ''}<small>${m.s}×${m.r}${m.kg ? ' · ' + m.kg : ''}${m.perBraccio ? ' · 1 braccio' : ''}</small>${hint ? `<em>${hint}</em>` : ''}</span>
+      <span class="dn">${ex.nome}${m.minVer ? '' : m.semi ? ' · consigliato' : m.opt ? ' · facoltativo' : ''}<small>${m.s}×${m.r}${m.kg ? ' · ' + m.kg : ''}${m.perBraccio ? ' · 1 braccio' : ''}</small>${hint ? `<em>${hint}</em>` : ''}</span>
       <span class="dlast">${lastTxt}${last ? `<button type="button" class="x dx" data-ex="${m.id}" aria-label="Rimuovi ultimo registro ${ex.nome}">×</button>` : ''}</span>
       <span class="din"><input class="dkg" inputmode="decimal" placeholder="kg" aria-label="carico ${ex.nome}"><input class="drp" inputmode="numeric" placeholder="rip" aria-label="ripetizioni ${ex.nome}"><button type="button" class="dok" aria-label="salva ${ex.nome}">ok</button></span>
     </div>`;
