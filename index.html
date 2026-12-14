@@ -3912,7 +3912,11 @@ function renderCalc(){
 
   const filled = MEALS.filter(m => state.calc.some(r => r.m === m.key && fByName(r.n))).length;
   const fillBtn = document.getElementById('calcFill');
-  if(fillBtn) fillBtn.disabled = filled === 0 || filled === MEALS.length;
+  if(fillBtn){
+    fillBtn.disabled = filled === 0 || filled === MEALS.length;
+    fillBtn.title = filled === 0 ? 'Nessun pasto da completare: usa generate'
+      : filled === MEALS.length ? 'Nessun pasto vuoto da completare' : 'Riempi solo i pasti vuoti';
+  }
 
   /* il campo in fondo al pasto: scrivi, scegli, e la riga è già lì */
   calcRowsEl.querySelectorAll('.addline').forEach(line => {
@@ -4668,7 +4672,10 @@ function genMeal(key, K, P, used){
     } else if(fOn("Uova (1 ≈ 55 g)")){
       row.push(gRow("Uova (1 ≈ 55 g)", 165));
       if(fOn("Pane")) row.push(gRow("Pane", 60));
-    } else return null;
+    } else {
+      const fb = genFallback(key, K, P, used);
+      return fb || null;
+    }
     const fr = gPick(GEN.pool.frutta);
     if(fr) row.push(gRow(fr, Math.min(200, gBase(fr) * (Math.random() < 0.3 ? 1.3 : 1))));
     const cereal = gPick(GEN.pool.cereali);
@@ -4682,7 +4689,10 @@ function genMeal(key, K, P, used){
   if(key === "pranzo"){
     const first = Math.random() < 0.68 ? GEN.pool.carni : GEN.pool.pesci;
     const alt = first === GEN.pool.carni ? GEN.pool.pesci : GEN.pool.carni;
-    if(!gAnchor(row, P, first.filter(fOn).length ? first : alt)) return null;
+    if(!gAnchor(row, P, first.filter(fOn).length ? first : alt)){
+      const fb = genFallback(key, K, P, used);
+      return fb || null;
+    }
     used[0] = row[0].n;
     gFill(row, K - gKcal(row) - 140, GEN.pool.primi);
     const v = gPick(GEN.pool.verdure);
@@ -4711,7 +4721,10 @@ function genMeal(key, K, P, used){
       if(fOn("Miele")) row.push(gRow("Miele", 15));
       if(fOn("Noci")) row.push(gRow("Noci", 15));
     });
-    if(!branches.length) return null;
+    if(!branches.length){
+      const fb = genFallback(key, K, P, used);
+      return fb || null;
+    }
     branches[Math.floor(Math.random() * branches.length)]();
     /* se il pasto ha poco spazio, l'ancora si stringe invece di sforare */
     if(gKcal(row) > K + 40){
@@ -4732,7 +4745,10 @@ function genMeal(key, K, P, used){
   const fallback = alt.filter(n => n !== used[0]);
   /* prima l'altro gruppo, poi anche lo stesso alimento del pranzo */
   const source = [pool, fallback, first, alt].find(a => a.filter(fOn).length);
-  if(!source || !gAnchor(row, P, source)) return null;
+  if(!source || !gAnchor(row, P, source)){
+    const fb = genFallback(key, K, P, used);
+    return fb || null;
+  }
   const v = gPick(GEN.pool.verdure);
   if(v) row.push(gRow(v, gBase(v) * (Math.random() < 0.4 ? 1.4 : 1)));
   if(fOn("Olio d'oliva")) row.push(gRow("Olio d'oliva", 10));
@@ -4740,6 +4756,49 @@ function genMeal(key, K, P, used){
   const carb = (fOn("Patate") && (!pane || Math.random() < 0.5)) ? "Patate" : pane;
   if(carb) row.push(gRow(carb, gBase(carb) * 0.8));
   return row;
+}
+
+/* rete di sicurezza: se il registry è povero il pasto si costruisce con quello
+   che resta acceso, senza ricetta. Ordine: proteina, carboidrato, verdura o frutta. */
+const gOnRuolo = ruolo => FOODS_LIST.filter(f => f.ruolo === ruolo && fOn(f.nome)).map(f => f.nome);
+/* ancora per categoria, in ordine di preferenza: prima quello che ha senso per il pasto */
+function gAnchorByCat(cats, minProt){
+  for(const c of cats){
+    const list = FOODS_LIST.filter(f => f.cat === c && fOn(f.nome) && f.prot100 >= minProt);
+    if(list.length) return gPick(list.map(f => f.nome));
+  }
+  return null;
+}
+function genFallback(key, K, P, used){
+  const row = [];
+  const latte = key === "colazione" || key === "merenda";
+  const cats = latte ? ["Uova e latticini", "Legumi e soia", "Carne", "Pesce"]
+                     : ["Carne", "Pesce", "Legumi e soia", "Uova e latticini"];
+  const anchor0 = gAnchorByCat(cats, latte ? 5 : 7);
+  let anchor = anchor0;
+  if(anchor && used && used[0] === anchor){
+    const cat = fByName(anchor)[4];
+    const alt = FOODS_LIST.filter(f => f.cat === cat && fOn(f.nome) && f.prot100 >= (latte ? 5 : 7) && f.nome !== anchor);
+    if(alt.length) anchor = gPick(alt.map(f => f.nome));
+  }
+  if(anchor){
+    const f = fByName(anchor), [lo, hi] = gRange(anchor);
+    row.push(gRow(anchor, Math.max(lo, Math.min(hi, P / (f[1] / 100)))));
+    if(used) used[0] = anchor;
+  }
+  const carb = gPick(gOnRuolo("carboidrato"));
+  if(carb){
+    const f = fByName(carb), [lo, hi] = gRange(carb);
+    const rest = Math.max(0, K - gKcal(row));
+    row.push(gRow(carb, Math.max(lo, Math.min(hi, rest / (f[2] / 100) || lo))));
+  }
+  const side = gPick(key === "colazione" || key === "merenda" ? gOnRuolo("frutta") : gOnRuolo("verdura"));
+  if(side) row.push(gRow(side, gBase(side)));
+  if(!row.length){
+    const any = gPick(FOODS_LIST.filter(f => fOn(f.nome)).map(f => f.nome));
+    if(any) row.push(gRow(any, gBase(any)));
+  }
+  return row.length ? row : null;
 }
 
 /* keep: i pasti già scritti, che non si toccano. Senza keep è la giornata da zero. */
@@ -4750,15 +4809,21 @@ function genDay(keep){
   const empty = MEALS.filter(m => !M[m.key].length);
   if(!empty.length) return null;
 
+  /* ogni pasto vuoto prende la sua porzione della giornata, mai più dell'avanzo:
+     se gli altri pasti sono leggeri la giornata resta sotto bersaglio, ed è giusto così */
   const kept = MEALS.reduce((a, m) => a.concat(M[m.key]), []);
-  const kv = gMacro(kept);
-  const leftK = Math.max(0, T.k - kv.k), leftP = Math.max(0, T.p - kv.p);
-  const sk = empty.reduce((a, m) => a + m.share, 0);
-  const sp = empty.reduce((a, m) => a + m.prot, 0);
+  const keptMacro = gMacro(kept);
+  const leftK = Math.max(0, T.k - keptMacro.k);
+  const sk = empty.reduce((a, m) => a + m.share, 0) || 1;
+  /* anche le proteine restano dello slot: niente misurine per compensare pasti leggeri */
+  const pScale = T.p / MEALS.reduce((a, m) => a + m.prot, 0);
+  const pGoal = keptMacro.p + empty.reduce((a, m) => a + m.prot, 0) * pScale;
   const K = {}, P = {};
+  let sumK = 0;
   empty.forEach(m => {
-    K[m.key] = leftK * m.share / sk;
-    P[m.key] = Math.max(10, m.prot * Math.min(1, sp ? leftP / sp : 1));
+    K[m.key] = Math.min(T.k * m.share, leftK * m.share / sk);
+    sumK += K[m.key];
+    P[m.key] = Math.max(10, m.prot * pScale);
   });
 
   const used = [null];
@@ -4773,9 +4838,9 @@ function genDay(keep){
     : m.key === "merenda" ? gPick(GEN.pool.frutta)
     : gPick(GEN.pool.pane)));
 
-  /* quello che resta del bersaglio si aggiunge dove manca di più */
+  /* quello che resta della quota dei pasti vuoti si aggiunge dove manca di più */
   for(let pass = 0; pass < 5; pass++){
-    const gap = leftK - gKcal(fresh());
+    const gap = sumK - gKcal(fresh());
     if(gap < 25) break;
     let worst = null;
     empty.forEach(m => {
@@ -4789,11 +4854,11 @@ function genDay(keep){
     const same = M[worst.m.key].find(r => r.n === name);
     if(same) same.g = String(Math.min(hi, g5(parseFloat(same.g) + grams)));
     else M[worst.m.key].push(gRow(name, grams));
-    gPolish(fresh(), { k: leftK });
+    gPolish(fresh(), { k: sumK });
   }
 
-  /* le calorie stanno nel bersaglio */
-  gPolish(fresh(), { k: leftK });
+  /* le calorie stanno nel bersaglio dei pasti vuoti */
+  gPolish(fresh(), { k: sumK });
 
   /* proteine: la giornata è un pavimento, non un tetto.
      prima si fa spazio togliendo carboidrati, poi si aggiunge la misurina. */
@@ -4815,18 +4880,23 @@ function genDay(keep){
     return true;
   };
   for(let pass = 0; pass < 4; pass++){
-    const need = T.p - gMacro(dayRows()).p;
+    const need = pGoal - gMacro(dayRows()).p;
     if(need <= 0.3) break;
-    const grams = Math.min(40, g5(need * 1.25));
+    let grams = Math.min(40, g5(need * 1.25));
     if(!wheySpot()) break;
-    /* il posto per la misurina si ricava dai carboidrati */
-    gPolish(fresh(), { k: leftK - grams * (fByName("Proteine in polvere")[2] / 100) });
+    /* il posto per la misurina si ricava dai carboidrati, senza sfondare la quota del pasto */
+    gPolish(fresh(), { k: sumK - grams * (fByName("Proteine in polvere")[2] / 100) });
+    const spare = sumK - gKcal(fresh());
+    if(spare < 20) break;
+    grams = Math.min(grams, Math.floor(spare / 4));
+    if(grams < 5) break;
     if(!addWhey(grams)) break;
   }
   /* se dopo la rifinitura manca ancora un grammo, si aggiunge senza toccare altro */
   {
-    const need = T.p - gMacro(dayRows()).p;
-    if(need > 0.3) addWhey(Math.min(40, g5(need * 1.25)));
+    const need = pGoal - gMacro(dayRows()).p;
+    const spare = sumK - gKcal(fresh());
+    if(need > 0.3 && spare >= 20 && wheySpot()) addWhey(Math.min(40, Math.floor(spare / 4), g5(need * 1.25)));
   }
 
   const out = [];
@@ -4907,9 +4977,13 @@ document.getElementById('calcGen').addEventListener('click', () => {
 });
 document.getElementById('calcFill').addEventListener('click', () => {
   const M = calcByMeal();
+  if(!MEALS.some(m => !M[m.key].length)){
+    calcMsg("Nessun pasto vuoto: complete riempie solo i pasti vuoti.");
+    return;
+  }
   const out = genDay(M);
   if(!out){
-    calcMsg("Per completare i pasti vuoti servono alimenti accesi nel registry.");
+    calcMsg("Nessun alimento acceso riesce a riempire i pasti vuoti: accendine qualcuno nel registry.");
     return;
   }
   calcMsg('');
